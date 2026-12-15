@@ -1,6 +1,6 @@
 # Gym week
 
-Felipe's weekly gym plan. A static page: Monday through Sunday, five training days and two rest days, with today highlighted. No account, no server, and no database.
+Felipe's weekly gym plan. A static page: Monday through Sunday, five training days and two rest days, with today highlighted. Tap a training or cardio day to open the session. No account, no server, and no database.
 
 ## Run locally
 
@@ -44,4 +44,11 @@ Confirm the Vite preset, build command `npm run build`, and output directory `di
 
 ## Edit the plan
 
-The whole routine is in [`src/trainingPlan.js`](src/trainingPlan.js). Change a title, the muscle groups, or a note in that file. To move a session to another day, swap the two objects (including each object's `weekday`, which is what marks today: `0` is Sunday, `1` is Monday, through `6` for Saturday). The page lists days in array order, so keep that order Monday through Sunday.
+The whole routine is in [`src/trainingPlan.js`](src/trainingPlan.js).
+
+- Gym days use `blocks`. Each block is a muscle group (or the 10-minute abs finisher) with exercises. An exercise has a `name` and `sets`, such as `4 × 6–8`.
+- `absBlock` is shared by Monday, Wednesday, and Friday. Replace it on one day with a copy if that day should differ.
+- Cardio days use `options`: a `name` and a short `detail` for how long and how hard. Tuesday and Thursday share `cardioOptions`.
+- Rest days have no list.
+
+To move a session, swap the two day objects, including each object's `weekday` (`0` is Sunday, `1` is Monday, through `6` for Saturday). The page lists days in array order, so keep that order Monday through Sunday.
